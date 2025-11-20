@@ -1,0 +1,50 @@
+.main-content {
+    background-color: white;
+    padding: 60px 20px;
+    width: 100%;
+  }
+  
+  .content-container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  .content-heading {
+    color: #1a3a5f;
+    font-size: 36px;
+    font-weight: 700;
+    margin: 0 0 20px 0;
+  }
+  
+  .content-text {
+    color: #333;
+    font-size: 18px;
+    line-height: 1.6;
+    margin: 0 0 20px 0;
+    max-width: 800px;
+  }
+  
+  .content-cta {
+    color: #1a3a5f;
+    font-size: 20px;
+    font-weight: 600;
+    margin: 30px 0 0 0;
+  }
+  
+  @media (max-width: 768px) {
+    .main-content {
+      padding: 40px 20px;
+    }
+  
+    .content-heading {
+      font-size: 28px;
+    }
+  
+    .content-text {
+      font-size: 16px;
+    }
+  
+    .content-cta {
+      font-size: 18px;
+    }
+  }

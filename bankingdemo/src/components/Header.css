@@ -1,0 +1,140 @@
+.fdic-banner {
+    background-color: #1a5f3f;
+    color: white;
+    padding: 8px 0;
+    width: 100%;
+  }
+  
+  .fdic-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+  }
+  
+  .fdic-logo {
+    font-weight: bold;
+    font-size: 14px;
+  }
+  
+  .main-header {
+    background-color: white;
+    width: 100%;
+  }
+  
+  .header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .logo-section {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+  
+  .logo-box {
+    width: 50px;
+    height: 50px;
+    background-color: #1a5f3f;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+  }
+  
+  .logo-letter {
+    color: white;
+    font-size: 28px;
+    font-weight: bold;
+  }
+  
+  .logo-text {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .bank-name {
+    margin: 0;
+    font-size: 24px;
+    color: #1a3a5f;
+    font-weight: 600;
+  }
+  
+  .tagline {
+    margin: 0;
+    font-size: 12px;
+    color: #666;
+    font-weight: normal;
+  }
+  
+  .utility-nav {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+  }
+  
+  .utility-link {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    text-decoration: none;
+    color: #1a3a5f;
+    font-size: 14px;
+    transition: color 0.2s;
+  }
+  
+  .utility-link:hover {
+    color: #1a5f3f;
+  }
+  
+  .icon {
+    font-size: 16px;
+  }
+  
+  .primary-nav {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px 15px;
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid #e0e0e0;
+  }
+  
+  .primary-nav a {
+    text-decoration: none;
+    color: #1a3a5f;
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.2s;
+    padding: 5px 0;
+  }
+  
+  .primary-nav a:hover {
+    color: #1a5f3f;
+  }
+  
+  .primary-nav a.highlighted {
+    color: #1a5f3f;
+    font-weight: 600;
+  }
+  
+  @media (max-width: 768px) {
+    .header-container {
+      flex-direction: column;
+      gap: 15px;
+    }
+  
+    .primary-nav {
+      flex-direction: column;
+      gap: 10px;
+    }
+  }
