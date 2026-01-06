@@ -5,12 +5,12 @@ import './Header.css';
 const Header = () => {
   return (
     <>
-      {/* FDIC Banner */}
+      {/* Safety Banner */}
       <div className="fdic-banner">
         <div className="fdic-content">
-          <span className="fdic-logo">FDIC</span>
+          <span className="fdic-logo">DBI</span>
           <span className="fdic-text">
-            FDIC-Insured - Backed by the full faith and credit of the U.S. Government
+            Dummy Banking from India - Secure Banking Solutions
           </span>
         </div>
       </div>
@@ -46,6 +46,7 @@ const Header = () => {
 
         {/* Primary Navigation */}
         <nav className="primary-nav">
+          <Link to="/">Home</Link>
           <a href="#personal">Personal</a>
           <a href="#business">Business</a>
           <a href="#associations">Associations</a>
@@ -54,7 +55,7 @@ const Header = () => {
           <a href="#services">Services</a>
           <a href="#about">About</a>
           <a href="#locations">Locations & Hours</a>
-          <a href="#contact" className="highlighted">Contact Us</a>
+          <a href="#contact">Contact Us</a>
           <a href="#espanol">En Español</a>
         </nav>
       </header>

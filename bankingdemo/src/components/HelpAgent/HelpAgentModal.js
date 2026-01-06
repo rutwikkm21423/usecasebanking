@@ -1,10 +1,14 @@
 import React, { useEffect, useState } from 'react';
+import { useVoiceCall } from '../../contexts/VoiceCallContext';
 import './HelpAgentModal.css';
 
-const HelpAgentModal = ({ onClose }) => {
+const HelpAgentModal = ({ onClose, agentType = 'voice' }) => {
+  const { connectCall, disconnectCall, setSpeaking, isSpeaking } = useVoiceCall();
   const [callState, setCallState] = useState('idle'); // idle, calling, connected, ended
   const [isMuted, setIsMuted] = useState(false);
   const [callDuration, setCallDuration] = useState(0);
+  const [chatMessages, setChatMessages] = useState([]);
+  const [inputMessage, setInputMessage] = useState('');
 
   useEffect(() => {
     // Prevent body scroll when modal is open
@@ -28,6 +32,31 @@ const HelpAgentModal = ({ onClose }) => {
     };
   }, [callState]);
 
+  useEffect(() => {
+    // Simulate speaking when connected to voice agent
+    if (callState === 'connected' && agentType === 'voice') {
+      // Start speaking after 1 second of connection
+      const speakTimer = setTimeout(() => {
+        setSpeaking(true);
+      }, 1000);
+
+      // Simulate speaking pattern: speak for 4 seconds, pause for 2 seconds
+      const speakingInterval = setInterval(() => {
+        setSpeaking(true);
+        setTimeout(() => {
+          setSpeaking(false);
+        }, 4000);
+      }, 6000);
+
+      return () => {
+        clearTimeout(speakTimer);
+        clearInterval(speakingInterval);
+      };
+    } else {
+      setSpeaking(false);
+    }
+  }, [callState, agentType, setSpeaking]);
+
   const handleOverlayClick = (e) => {
     if (e.target === e.currentTarget && callState === 'idle') {
       onClose();
@@ -46,6 +75,11 @@ const HelpAgentModal = ({ onClose }) => {
     // Simulate calling - replace with actual API call
     setTimeout(() => {
       setCallState('connected');
+      connectCall(); // Connect globally
+      // Close modal after connection so speaker is visible on page
+      setTimeout(() => {
+        onClose();
+      }, 500);
       // Here you would initialize your voice agent connection
       // Example: initializeVoiceAgent();
     }, 2000);
@@ -53,6 +87,7 @@ const HelpAgentModal = ({ onClose }) => {
 
   const handleEndCall = () => {
     setCallState('ended');
+    disconnectCall(); // Disconnect globally
     // Here you would disconnect the voice agent
     // Example: disconnectVoiceAgent();
     
@@ -67,11 +102,29 @@ const HelpAgentModal = ({ onClose }) => {
     // Example: toggleMute(!isMuted);
   };
 
+  const handleSendMessage = () => {
+    if (!inputMessage.trim()) return;
+    
+    // Add user message
+    setChatMessages(prev => [...prev, { type: 'user', text: inputMessage }]);
+    setInputMessage('');
+    
+    // Simulate agent response
+    setTimeout(() => {
+      setChatMessages(prev => [...prev, { 
+        type: 'agent', 
+        text: 'Thank you for your message. How can I assist you with your banking needs today?' 
+      }]);
+    }, 1000);
+  };
+
   return (
     <div className="modal-overlay" onClick={handleOverlayClick}>
       <div className="modal-container">
         <div className="modal-header">
-          <h2 className="modal-title">Voice Agent</h2>
+          <h2 className="modal-title">
+            {agentType === 'chat' ? 'Chat Agent' : 'Voice Banking Agent'}
+          </h2>
           {callState === 'idle' && (
             <button className="modal-close-button" onClick={onClose} aria-label="Close modal">
               ×
@@ -80,17 +133,36 @@ const HelpAgentModal = ({ onClose }) => {
         </div>
         <div className="modal-content">
           <div className="agent-avatar">
-            <div className={`avatar-circle ${callState === 'connected' ? 'pulsing' : ''} ${callState === 'calling' ? 'ringing' : ''}`}>
-              <span className="avatar-icon">
-                {callState === 'idle' && '📞'}
-                {callState === 'calling' && '📞'}
-                {callState === 'connected' && '🎤'}
-                {callState === 'ended' && '📞'}
-              </span>
-            </div>
-            <p className="agent-name">Banking Voice Assistant</p>
+            {callState === 'connected' && agentType === 'voice' ? (
+              <div className={`speaker-container ${isSpeaking ? 'speaking' : ''}`}>
+                <div className="speaker-circle">
+                  <div className="speaker-center"></div>
+                  {isSpeaking && (
+                    <>
+                      <div className="audio-wave wave1"></div>
+                      <div className="audio-wave wave2"></div>
+                      <div className="audio-wave wave3"></div>
+                      <div className="audio-wave wave4"></div>
+                    </>
+                  )}
+                </div>
+              </div>
+            ) : (
+              <div className={`avatar-circle ${callState === 'calling' ? 'ringing' : ''}`}>
+                <span className="avatar-icon">
+                  {callState === 'idle' && '📞'}
+                  {callState === 'calling' && '📞'}
+                  {callState === 'ended' && '📞'}
+                </span>
+              </div>
+            )}
+            <p className="agent-name">
+              {agentType === 'chat' ? 'Banking Chat Assistant' : 'Banking Voice Assistant'}
+            </p>
             {callState === 'connected' && (
-              <p className="call-status connected">Connected</p>
+              <p className="call-status connected">
+                {isSpeaking ? 'Speaking...' : 'Connected'}
+              </p>
             )}
             {callState === 'calling' && (
               <p className="call-status calling">Connecting...</p>
@@ -101,7 +173,7 @@ const HelpAgentModal = ({ onClose }) => {
           </div>
 
           <div className="voice-controls">
-            {callState === 'idle' && (
+            {callState === 'idle' && agentType === 'voice' && (
               <div className="call-idle-state">
                 <p className="welcome-message">
                   Connect with our voice assistant for instant help with your banking needs.
@@ -110,6 +182,50 @@ const HelpAgentModal = ({ onClose }) => {
                   <span className="call-icon">📞</span>
                   <span>Call Agent</span>
                 </button>
+              </div>
+            )}
+            
+            {callState === 'idle' && agentType === 'chat' && (
+              <div className="chat-idle-state">
+                <p className="welcome-message">
+                  Start a conversation with our chat assistant for instant help with your banking needs.
+                </p>
+                <div className="chat-container">
+                  <div className="chat-messages">
+                    {chatMessages.length === 0 ? (
+                      <div className="chat-placeholder">
+                        <p>Start chatting with our agent...</p>
+                      </div>
+                    ) : (
+                      chatMessages.map((msg, idx) => (
+                        <div key={idx} className={`chat-message ${msg.type}`}>
+                          <p>{msg.text}</p>
+                        </div>
+                      ))
+                    )}
+                  </div>
+                  <div className="chat-input-container">
+                    <input
+                      type="text"
+                      className="chat-input"
+                      placeholder="Type your message..."
+                      value={inputMessage}
+                      onChange={(e) => setInputMessage(e.target.value)}
+                      onKeyPress={(e) => {
+                        if (e.key === 'Enter' && inputMessage.trim()) {
+                          handleSendMessage();
+                        }
+                      }}
+                    />
+                    <button 
+                      className="send-button"
+                      onClick={handleSendMessage}
+                      disabled={!inputMessage.trim()}
+                    >
+                      <span>Send</span>
+                    </button>
+                  </div>
+                </div>
               </div>
             )}
 

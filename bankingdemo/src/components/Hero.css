@@ -1,38 +1,114 @@
 .hero-section {
     width: 100%;
-    height: 500px;
-    background-image: url('https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80');
+    height: 600px;
+    background-image: linear-gradient(135deg, rgba(10, 22, 40, 0.85) 0%, rgba(26, 35, 50, 0.75) 50%, rgba(0, 168, 204, 0.6) 100%),
+                      url('https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
+    background-attachment: fixed;
     position: relative;
     display: flex;
     align-items: flex-end;
+    overflow: hidden;
+    animation: heroFadeIn 1s ease-out;
+  }
+  
+  @keyframes heroFadeIn {
+    from {
+      opacity: 0;
+      transform: scale(1.1);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  
+  .hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(180deg, transparent 0%, rgba(10, 22, 40, 0.4) 100%);
+    pointer-events: none;
+  }
+  
+  .hero-section::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(0, 168, 204, 0.1) 0%, transparent 70%);
+    animation: pulse 8s ease-in-out infinite;
+    pointer-events: none;
+  }
+  
+  @keyframes pulse {
+    0%, 100% {
+      transform: scale(1);
+      opacity: 0.5;
+    }
+    50% {
+      transform: scale(1.1);
+      opacity: 0.8;
+    }
   }
   
   .hero-overlay {
-    padding: 40px;
+    padding: 60px 40px;
     width: 100%;
+    position: relative;
+    z-index: 1;
   }
   
   .hero-text {
     color: white;
-    font-size: 48px;
-    font-weight: 700;
+    font-size: 56px;
+    font-weight: 800;
     margin: 0;
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.3);
     max-width: 1200px;
     margin-left: auto;
     margin-right: auto;
     padding-left: 20px;
+    letter-spacing: -1px;
+    line-height: 1.2;
+    animation: slideUpFade 1s ease-out 0.3s both;
+    background: linear-gradient(135deg, #ffffff 0%, rgba(255, 255, 255, 0.95) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+  }
+  
+  @keyframes slideUpFade {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
   
   @media (max-width: 768px) {
     .hero-section {
-      height: 350px;
+      height: 400px;
+      background-attachment: scroll;
     }
   
     .hero-text {
-      font-size: 32px;
+      font-size: 36px;
+      padding-left: 0;
+    }
+    
+    .hero-overlay {
+      padding: 40px 20px;
     }
   }

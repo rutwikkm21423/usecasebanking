@@ -1,46 +1,229 @@
-.help-agent-button {
+.help-agent-container {
     position: fixed;
     bottom: 100px;
     right: 30px;
     z-index: 1000;
-    background-color: #1a5f3f;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+  }
+  
+  .help-agent-button {
+    background: linear-gradient(135deg, #0a1628 0%, #1a2332 50%, #00a8cc 100%);
     color: white;
     border: none;
-    padding: 15px 25px;
-    border-radius: 30px;
+    padding: 18px 32px;
+    border-radius: 50px;
     cursor: pointer;
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
     font-size: 16px;
-    font-weight: 600;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-    transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s;
+    font-weight: 700;
+    box-shadow: 0 8px 24px rgba(0, 168, 204, 0.4), 0 4px 12px rgba(10, 22, 40, 0.3);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+    position: relative;
+    letter-spacing: 0.5px;
+    animation: float 3s ease-in-out infinite;
   }
   
-  .help-agent-button:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
-    background-color: #2a7f5f;
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+  
+  .help-agent-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+  }
+  
+  .help-agent-container:hover .help-agent-button {
+    transform: translateY(-6px) scale(1.05);
+    box-shadow: 0 12px 32px rgba(0, 168, 204, 0.5), 0 8px 16px rgba(10, 22, 40, 0.4);
+    background: linear-gradient(135deg, #00a8cc 0%, #0097b2 50%, #0a1628 100%);
+  }
+  
+  .help-agent-container:hover .help-agent-button::before {
+    left: 100%;
   }
   
   .help-agent-button:active {
-    transform: translateY(0);
+    transform: translateY(-2px) scale(1.02);
   }
   
   .button-icon {
-    font-size: 20px;
+    font-size: 22px;
+    transition: transform 0.3s ease;
+    position: relative;
+    z-index: 1;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+  }
+  
+  .help-agent-container:hover .button-icon {
+    transform: scale(1.2) rotate(15deg);
   }
   
   .button-text {
-    font-weight: 600;
+    font-weight: 700;
+    position: relative;
+    z-index: 1;
+  }
+  
+  .help-agent-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 280px;
+    animation: slideUpFade 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-origin: bottom right;
+  }
+  
+  @keyframes slideUpFade {
+    from {
+      opacity: 0;
+      transform: translateY(10px) scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+  
+  .menu-option {
+    background: white;
+    border: none;
+    border-radius: 16px;
+    padding: 16px 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15), 0 4px 12px rgba(0, 168, 204, 0.1);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    text-align: left;
+    border: 2px solid transparent;
+  }
+  
+  .menu-option::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(0, 168, 204, 0.05), transparent);
+    transition: left 0.5s;
+  }
+  
+  .menu-option:hover {
+    transform: translateX(-8px) translateY(-2px);
+    box-shadow: 0 12px 32px rgba(0, 168, 204, 0.25), 0 8px 20px rgba(10, 22, 40, 0.15);
+    border-color: rgba(0, 168, 204, 0.3);
+  }
+  
+  .menu-option:hover::before {
+    left: 100%;
+  }
+  
+  .chat-option:hover {
+    background: linear-gradient(135deg, rgba(0, 168, 204, 0.05) 0%, rgba(255, 255, 255, 1) 100%);
+  }
+  
+  .voice-option:hover {
+    background: linear-gradient(135deg, rgba(0, 168, 204, 0.08) 0%, rgba(255, 255, 255, 1) 100%);
+  }
+  
+  .option-icon {
+    font-size: 28px;
+    transition: transform 0.3s ease;
+    flex-shrink: 0;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+  }
+  
+  .menu-option:hover .option-icon {
+    transform: scale(1.2) rotate(5deg);
+  }
+  
+  .option-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+  }
+  
+  .option-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #0a1628;
+    letter-spacing: -0.2px;
+    transition: color 0.3s ease;
+  }
+  
+  .menu-option:hover .option-title {
+    background: linear-gradient(135deg, #00a8cc 0%, #0097b2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .option-subtitle {
+    font-size: 13px;
+    color: #64748b;
+    font-weight: 500;
+    transition: color 0.3s ease;
+  }
+  
+  .menu-option:hover .option-subtitle {
+    color: #475569;
   }
   
   @media (max-width: 768px) {
-    .help-agent-button {
+    .help-agent-container {
       bottom: 90px;
       right: 20px;
-      padding: 12px 20px;
+    }
+    
+    .help-agent-button {
+      padding: 14px 24px;
       font-size: 14px;
+      animation: float 3s ease-in-out infinite;
+    }
+    
+    .button-icon {
+      font-size: 18px;
+    }
+    
+    .help-agent-menu {
+      min-width: 260px;
+    }
+    
+    .menu-option {
+      padding: 14px 18px;
+    }
+    
+    .option-icon {
+      font-size: 24px;
+    }
+    
+    .option-title {
+      font-size: 15px;
+    }
+    
+    .option-subtitle {
+      font-size: 12px;
     }
   }
